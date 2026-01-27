@@ -3,6 +3,8 @@
  * Handles opening, closing, and stacking of modals
  */
 
+import { eventBus } from '../core/EventBus.js';
+
 class ModalManager {
   constructor() {
     this.modalStack = [];

@@ -3,6 +3,8 @@
  * Handles focus management, keyboard navigation, and menu actions
  */
 
+import { eventBus } from '../core/EventBus.js';
+
 class MenuController {
   constructor(inputMapper, config = {}) {
     this.inputMapper = inputMapper;

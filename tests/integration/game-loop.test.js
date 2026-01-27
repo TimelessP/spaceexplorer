@@ -20,7 +20,7 @@ describe('Game Loop Integration', () => {
       targetFPS: 60,
       physicsFPS: 60,
       aiFPS: 30
-    });
+    }, eventBus);  // Pass eventBus to simulator for testing
   });
 
   afterEach(() => {

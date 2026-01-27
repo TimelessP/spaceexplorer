@@ -3,8 +3,16 @@
  * Orchestrates all systems and manages application lifecycle
  */
 
+import { Config } from './config.js';
 import { VERSION, APP_NAME } from './version.js';
+import { EventBus, eventBus } from './core/EventBus.js';
 import { Simulator } from './core/Simulator.js';
+import { InputMapper } from './input/InputMapper.js';
+import { MenuController } from './ui/MenuController.js';
+import { ModalManager } from './ui/ModalManager.js';
+
+// Make eventBus globally available
+window.eventBus = eventBus;
 
 class SpaceExplorer {
   constructor() {

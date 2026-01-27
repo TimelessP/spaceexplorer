@@ -5,14 +5,19 @@
  * at their respective configured update frequencies
  */
 
+import { eventBus } from './EventBus.js';
+
 class Simulator {
-  constructor(config = {}) {
+  constructor(config = {}, injectedEventBus = null) {
     this.config = {
       targetFPS: config.targetFPS || 60,
       physicsFPS: config.physicsFPS || 60,
       aiFPS: config.aiFPS || 30,
       ...config
     };
+
+    // Use injected eventBus for testing, or the imported one
+    this.eventBus = injectedEventBus || eventBus;
 
     this.isRunning = false;
     this.lastFrameTime = 0;
@@ -29,12 +34,10 @@ class Simulator {
    * Setup event listeners for game lifecycle
    */
   setupEventListeners() {
-    if (typeof eventBus !== 'undefined') {
-      eventBus.on('game:start', () => this.start());
-      eventBus.on('game:resume', () => this.start());
-      eventBus.on('game:pause', () => this.pause());
-      eventBus.on('game:stop', () => this.stop());
-    }
+    this.eventBus.on('game:start', () => this.start());
+    this.eventBus.on('game:resume', () => this.start());
+    this.eventBus.on('game:pause', () => this.pause());
+    this.eventBus.on('game:stop', () => this.stop());
   }
 
   /**
@@ -47,9 +50,7 @@ class Simulator {
     this.lastFrameTime = performance.now();
     this.frameCount = 0;
 
-    if (typeof eventBus !== 'undefined') {
-      eventBus.emit('simulator:started', {});
-    }
+    this.eventBus.emit('simulator:started', {});
 
     this.loop();
   }
@@ -60,9 +61,7 @@ class Simulator {
   pause() {
     this.isRunning = false;
 
-    if (typeof eventBus !== 'undefined') {
-      eventBus.emit('simulator:paused', {});
-    }
+    this.eventBus.emit('simulator:paused', {});
   }
 
   /**
@@ -79,9 +78,7 @@ class Simulator {
     this.lastFrameTime = 0;
     this.frameCount = 0;
 
-    if (typeof eventBus !== 'undefined') {
-      eventBus.emit('simulator:stopped', {});
-    }
+    this.eventBus.emit('simulator:stopped', {});
   }
 
   /**
@@ -137,13 +134,11 @@ class Simulator {
     this.updateGame(deltaTime);
 
     // Emit frame event for listeners
-    if (typeof eventBus !== 'undefined') {
-      eventBus.emit('simulator:frame', {
-        frameCount: this.frameCount,
-        deltaTime: deltaTime,
-        fps: this.frameCount > 0 ? 1 / deltaTime : 0
-      });
-    }
+    this.eventBus.emit('simulator:frame', {
+      frameCount: this.frameCount,
+      deltaTime: deltaTime,
+      fps: this.frameCount > 0 ? 1 / deltaTime : 0
+    });
   }
 
   /**

@@ -19,8 +19,8 @@ describe('App Game Loop Integration', () => {
     eventBus = new EventBus();
     window.eventBus = eventBus;
     
-    // Create simulator instance
-    simulator = new Simulator(Config.simulator);
+    // Create simulator instance with injected eventBus
+    simulator = new Simulator(Config.simulator, eventBus);
     window.simulator = simulator;
   });
 

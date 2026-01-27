@@ -89,6 +89,9 @@ class EventBus {
 const eventBus = new EventBus();
 
 // Export for ES6 modules
+export { EventBus, eventBus };
+
+// Export for CommonJS (node/testing)
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { EventBus, eventBus };
 }
