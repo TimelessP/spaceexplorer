@@ -236,10 +236,49 @@ This project uses vanilla JavaScript (ES6) and CSS with no transpilation needed 
 - Safari 12+
 - Edge 79+
 
+### GitHub Pages Deployment
+This project is configured for automatic deployment to GitHub Pages using GitHub Actions.
+
+**Live Site**: https://timelessp.github.io/spaceexplorer/
+
+**Deployment Pipeline**:
+- **Trigger**: Push to `main` branch
+- **Test Job**: Validates all 112 tests pass before deployment
+- **Deploy Job**: Deploys to GitHub Pages automatically
+
+**Workflow File**: `.github/workflows/deploy.yml`
+
+**To deploy your own fork**:
+1. Push to your repository's `main` branch
+2. GitHub Actions automatically runs tests
+3. If tests pass, site deploys to `https://<your-username>.github.io/spaceexplorer/`
+4. Check "Pages" section in repository settings to verify deployment
+
+**Deployment Configuration**:
+- Built on: Latest Ubuntu runner
+- Node version: Latest LTS
+- Test framework: Vitest
+- Coverage: Runs full test suite before deployment
+- Concurrency: Prevents multiple simultaneous deployments
+
+### Local Deployment Testing
+```bash
+# Test the build locally
+npm run test:run  # Verify all tests pass
+npm start         # Start dev server to verify functionality
+```
+
+### Manual Deployment
+If needed, you can manually deploy to GitHub Pages:
+```bash
+# Build and deploy to gh-pages branch
+npm run deploy  # (if script added to package.json)
+```
+
 ### Optimization
 - Minify JavaScript and CSS for production
 - Optimize images and assets
-- Use gzip compression
+- Use gzip compression (GitHub Pages automatically enables this)
 - Consider lazy loading for large assets
 
 ## 📚 Learning Resources
