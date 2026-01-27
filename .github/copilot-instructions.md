@@ -102,9 +102,29 @@
 
 ### Validation Steps Before Committing
 1. Run `npm run validate` to ensure version.js is up to date
-2. Run `npm run test:run` to verify all tests pass
+2. Run `npm run test:run` to verify all tests pass (112 tests must pass)
 3. Check that no new files need to be added to .gitignore
-4. Verify js/version.js is NOT committed if it's unchanged
+4. Commit js/version.js - it's now tracked for GitHub Actions deployment
+
+### GitHub Actions Deployment Pipeline
+The project uses automated CI/CD with `.github/workflows/static.yml`:
+
+**Workflow Trigger**: Every push to `main` branch
+
+**Test Job**:
+- Installs dependencies with npm cache
+- Runs all 112 tests (`npm run test:run`)
+- Validates version with `npm run validate`
+- Must pass before deployment proceeds
+
+**Deploy Job** (only if tests pass):
+- Sets up Node.js environment
+- Installs dependencies
+- Generates `js/version.js` via `npm run validate`
+- Uploads entire repository as Pages artifact
+- Deploys to GitHub Pages at: **https://timelessp.github.io/spaceexplorer/**
+
+**Chain of Custody**: All builds happen within GitHub Actions. The `version.js` file is generated during the deploy job, ensuring full auditability and reproducibility.
 
 ### Common Issues & Workarounds
 

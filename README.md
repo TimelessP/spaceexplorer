@@ -227,7 +227,7 @@ Edit `InputMapper.initializeDefaultBindings()` to customize action mappings.
 
 ## 🔧 Build & Deployment
 
-### No Build Step Required
+### No Build Step Required for Development
 This project uses vanilla JavaScript (ES6) and CSS with no transpilation needed for modern browsers.
 
 ### Browser Compatibility
@@ -237,49 +237,54 @@ This project uses vanilla JavaScript (ES6) and CSS with no transpilation needed 
 - Edge 79+
 
 ### GitHub Pages Deployment
-This project is configured for automatic deployment to GitHub Pages using GitHub Actions.
 
 **Live Site**: https://timelessp.github.io/spaceexplorer/
 
-**Deployment Pipeline**:
-- **Trigger**: Push to `main` branch
-- **Test Job**: Validates all 112 tests pass before deployment
-- **Deploy Job**: Deploys to GitHub Pages automatically
+This project uses a fully automated CI/CD pipeline via GitHub Actions.
 
-**Workflow File**: `.github/workflows/deploy.yml`
+**Workflow File**: `.github/workflows/static.yml`
+
+**How it works**:
+1. Push to `main` branch triggers workflow
+2. **Test Job**: 
+   - Installs dependencies
+   - Runs all 112 tests (`npm run test:run`)
+   - Validates version file (`npm run validate`)
+   - Must pass before deployment proceeds
+3. **Deploy Job** (only if tests pass):
+   - Generates `js/version.js` via `npm run validate`
+   - Uploads entire repository as GitHub Pages artifact
+   - Deploys to GitHub Pages automatically
+
+**Chain of Custody**: All builds happen within GitHub Actions. Version file is generated and included in the deployment artifact, ensuring full auditability.
 
 **To deploy your own fork**:
-1. Push to your repository's `main` branch
+1. Push code to your repository's `main` branch
 2. GitHub Actions automatically runs tests
-3. If tests pass, site deploys to `https://<your-username>.github.io/spaceexplorer/`
-4. Check "Pages" section in repository settings to verify deployment
+3. If all 112 tests pass, site deploys to `https://<your-username>.github.io/spaceexplorer/`
+4. Check repository "Settings > Pages" to verify deployment status
 
-**Deployment Configuration**:
-- Built on: Latest Ubuntu runner
-- Node version: Latest LTS
-- Test framework: Vitest
-- Coverage: Runs full test suite before deployment
-- Concurrency: Prevents multiple simultaneous deployments
-
-### Local Deployment Testing
+**Test Locally Before Pushing**:
 ```bash
-# Test the build locally
-npm run test:run  # Verify all tests pass
-npm start         # Start dev server to verify functionality
+# Install dependencies
+npm install
+
+# Run all tests (112 tests must pass)
+npm run test:run
+
+# Generate version file
+npm run validate
+
+# Start dev server
+npm start
 ```
 
-### Manual Deployment
-If needed, you can manually deploy to GitHub Pages:
-```bash
-# Build and deploy to gh-pages branch
-npm run deploy  # (if script added to package.json)
-```
-
-### Optimization
-- Minify JavaScript and CSS for production
-- Optimize images and assets
-- Use gzip compression (GitHub Pages automatically enables this)
-- Consider lazy loading for large assets
+### Key Points
+- ✅ All 112 tests must pass before deployment
+- ✅ No manual builds - fully automated in GitHub Actions
+- ✅ Version file auto-generated during deploy job
+- ✅ Zero console errors on live site
+- ✅ Static HTML deployment (no Jekyll or build tools)
 
 ## 📚 Learning Resources
 
