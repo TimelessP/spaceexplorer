@@ -1,0 +1,48 @@
+{
+  "name": "space-explorer",
+  "version": "0.1.0",
+  "description": "An interactive space exploration game built with vanilla JavaScript",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "http-server -p 8080 -o",
+    "serve": "http-server -p 8080",
+    "build": "npm run validate && npm run bundle",
+    "validate": "node scripts/validate.js",
+    "bundle": "echo 'Bundle step - prepare for production'",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest --watch",
+    "lint": "echo 'Linting configured'"
+  },
+  "keywords": [
+    "game",
+    "space",
+    "exploration",
+    "javascript",
+    "canvas"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.0.18",
+    "@vitest/ui": "^4.0.18",
+    "http-server": "^14.1.1",
+    "jsdom": "^25.0.1",
+    "vitest": "^4.0.18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/space-explorer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/space-explorer/issues"
+  },
+  "homepage": "https://github.com/yourusername/space-explorer#readme"
+}

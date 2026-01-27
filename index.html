@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Explorer</title>
+
+  <!-- === STYLESHEETS === -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="app">
+    <div id="mainMenu" class="menu-container">
+      <div class="menu-header">SPACE EXPLORER</div>
+      <div class="menu-items">
+        <button class="menu-button" data-action="new-game">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </span>
+          New Game
+        </button>
+        <button class="menu-button" id="resumeBtn" data-action="resume-game">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </span>
+          Resume Game
+        </button>
+        <button class="menu-button" data-action="data">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54h3.58l-4.04 5.25 1.41-1.77h-2.91l3.71-4.82-1.41 1.77L13.96 8.3z"/>
+            </svg>
+          </span>
+          Data
+        </button>
+        <button class="menu-button" data-action="settings">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.1-.62l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.09-.47 0-.59.22L2.74 8.87c-.12.21-.08.48.1.62l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.1.62l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.48-.1-.62l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+          </span>
+          Settings
+        </button>
+        <button class="menu-button" data-action="about">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+            </svg>
+          </span>
+          About
+        </button>
+      </div>
+      <div class="input-hint">
+        Use <span class="input-hint-key">Arrow Keys</span>, 
+        <span class="input-hint-key">WASD</span>, 
+        <span class="input-hint-key">Gamepad</span>, or 
+        <span class="input-hint-key">Touch</span>
+      </div>
+    </div>
+
+    <!-- === DATA MODAL === -->
+    <div id="dataModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="close-button" data-close-modal="dataModal">&times;</button>
+        <div class="modal-header">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5.04-6.71l-2.75 3.54h3.58l-4.04 5.25 1.41-1.77h-2.91l3.71-4.82-1.41 1.77L13.96 8.3z"/>
+            </svg>
+          </span>
+          Data Management
+        </div>
+        <div class="modal-body stub-content">
+          [Stub: Data Management Modal]
+        </div>
+        <div class="submenu-buttons">
+          <button class="menu-button submenu-button" data-action="export-json">
+            <span class="button-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2z"/>
+                <path d="M11 3L5.5 8.5l1.42 1.41L11 5.83V15h2V5.83l4.08 4.08L18.5 8.5z"/>
+              </svg>
+            </span>
+            Export JSON
+          </button>
+          <button class="menu-button submenu-button" data-action="import-json">
+            <span class="button-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </span>
+            Import JSON
+          </button>
+          <button class="menu-button submenu-button" data-action="back" style="border-color: var(--accent-color); color: var(--accent-color);">
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === SETTINGS MODAL === -->
+    <div id="settingsModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="close-button" data-close-modal="settingsModal">&times;</button>
+        <div class="modal-header">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.1-.62l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.09-.47 0-.59.22L2.74 8.87c-.12.21-.08.48.1.62l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.1.62l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.48-.1-.62l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+          </span>
+          Settings
+        </div>
+        <div class="modal-body stub-content">
+          [Stub: Settings Modal]
+        </div>
+        <div class="submenu-buttons">
+          <button class="menu-button submenu-button" data-action="graphics">
+            <span class="button-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+              </svg>
+            </span>
+            Graphics
+          </button>
+          <button class="menu-button submenu-button" data-action="audio">
+            <span class="button-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+              </svg>
+            </span>
+            Audio
+          </button>
+          <button class="menu-button submenu-button" data-action="controls">
+            <span class="button-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+              </svg>
+            </span>
+            Controls
+          </button>
+          <button class="menu-button submenu-button" data-action="back" style="border-color: var(--accent-color); color: var(--accent-color);">
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === NEW GAME MODAL === -->
+    <div id="newGameModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="close-button" data-close-modal="newGameModal">&times;</button>
+        <div class="modal-header">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+          </span>
+          New Game
+        </div>
+        <div class="modal-body stub-content">
+          [Stub: New Game Modal - Difficulty Selection, Character Creation, etc.]
+        </div>
+        <div class="modal-footer">
+          <button class="menu-button" data-action="back" style="border-color: var(--accent-color); color: var(--accent-color); flex: 1;">
+            Cancel
+          </button>
+          <button class="menu-button" data-action="start-new-game" style="flex: 1;">
+            Start
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === ABOUT MODAL === -->
+    <div id="aboutModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="close-button" data-close-modal="aboutModal">&times;</button>
+        <div class="modal-header">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+            </svg>
+          </span>
+          About
+        </div>
+        <div class="modal-body stub-content">
+          [Stub: About Modal - Game Description, Credits, Version Info, etc.]
+        </div>
+        <div class="modal-footer">
+          <button class="menu-button" data-action="back" style="width: 100%; border-color: var(--accent-color); color: var(--accent-color);">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === GRAPHICS SETTINGS MODAL === -->
+    <div id="graphicsModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="close-button" data-close-modal="graphicsModal">&times;</button>
+        <div class="modal-header">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+            </svg>
+          </span>
+          Graphics Settings
+        </div>
+        <div class="modal-body stub-content">
+          [Stub: Graphics Settings - Resolution, Quality, Particle Effects, etc.]
+        </div>
+        <div class="modal-footer">
+          <button class="menu-button" data-action="back" style="width: 100%; border-color: var(--accent-color); color: var(--accent-color);">
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === AUDIO SETTINGS MODAL === -->
+    <div id="audioModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="close-button" data-close-modal="audioModal">&times;</button>
+        <div class="modal-header">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+          </span>
+          Audio Settings
+        </div>
+        <div class="modal-body stub-content">
+          [Stub: Audio Settings - Master Volume, Music, SFX, Voice, etc.]
+        </div>
+        <div class="modal-footer">
+          <button class="menu-button" data-action="back" style="width: 100%; border-color: var(--accent-color); color: var(--accent-color);">
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- === CONTROLS SETTINGS MODAL === -->
+    <div id="controlsModal" class="modal-overlay">
+      <div class="modal-content">
+        <button class="close-button" data-close-modal="controlsModal">&times;</button>
+        <div class="modal-header">
+          <span class="button-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+            </svg>
+          </span>
+          Control Mapping
+        </div>
+        <div class="modal-body stub-content">
+          [Stub: Control Mapping - Customize button bindings, sensitivity, deadzone, etc.]
+        </div>
+        <div class="modal-footer">
+          <button class="menu-button" data-action="back" style="width: 100%; border-color: var(--accent-color); color: var(--accent-color);">
+            Back
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- === JAVASCRIPT MODULES === -->
+  <!-- Core utilities -->
+  <script src="js/config.js"></script>
+  <script src="js/core/EventBus.js"></script>
+
+  <!-- Input system -->
+  <script src="js/input/InputMapper.js"></script>
+
+  <!-- UI systems -->
+  <script src="js/ui/MenuController.js"></script>
+  <script src="js/ui/ModalManager.js"></script>
+
+  <!-- Main application -->
+  <script src="js/app.js"></script>
+</body>
+</html>
